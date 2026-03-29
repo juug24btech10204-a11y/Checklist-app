@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Checklist</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">✅ Checklist</div>
+        <nav>
+            <a href="#" class="nav-item active" onclick="showSection('today')">📅 Today</a>
+            <a href="#" class="nav-item" onclick="showSection('tomorrow')">🌅 Tomorrow</a>
+            <a href="#" class="nav-item" onclick="showSection('overdue')">⚠️ Overdue</a>
+            <a href="#" class="nav-item" onclick="showSection('add')">➕ Add Task</a>
+        </nav>
+        <div class="sidebar-date" id="sidebar-date"></div>
+    </div>
+
+    <div class="main">
+        <!-- Today Section -->
+        <section id="section-today" class="section active">
+            <div class="section-header">
+                <div>
+                    <h1>Today's Tasks</h1>
+                    <p class="subtitle" id="today-date"></p>
+                </div>
+                <button class="btn btn-carry" onclick="carryForward()">🔄 Carry Forward</button>
+            </div>
+            <div class="stats" id="today-stats"></div>
+            <div id="today-list" class="task-list"></div>
+        </section>
+
+        <!-- Tomorrow Section -->
+        <section id="section-tomorrow" class="section">
+            <div class="section-header">
+                <div>
+                    <h1>Tomorrow's Tasks</h1>
+                    <p class="subtitle" id="tomorrow-date"></p>
+                </div>
+            </div>
+            <div id="tomorrow-list" class="task-list"></div>
+        </section>
+
+        <!-- Overdue Section -->
+        <section id="section-overdue" class="section">
+            <div class="section-header">
+                <div>
+                    <h1>Overdue Tasks</h1>
+                    <p class="subtitle">Tasks from previous days</p>
+                </div>
+            </div>
+            <div id="overdue-list" class="task-list"></div>
+        </section>
+
+        <!-- Add Task Section -->
+        <section id="section-add" class="section">
+            <div class="section-header">
+                <div>
+                    <h1>Add New Task</h1>
+                    <p class="subtitle">What do you need to get done?</p>
+                </div>
+            </div>
+            <div class="add-form">
+                <div class="form-group">
+                    <label>Task Name *</label>
+                    <input type="text" id="task-name" placeholder="e.g. Study Algorithms..." />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Task Date</label>
+                        <input type="date" id="task-date" />
+                    </div>
+                    <div class="form-group">
+                        <label>Due Time (optional)</label>
+                        <input type="datetime-local" id="due-date" />
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="addTask()">➕ Add Task</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

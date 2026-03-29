@@ -1,0 +1,6 @@
+token.pkl
+credentials.json
+*.pyc
+__pycache__/
+.env
+envs/
