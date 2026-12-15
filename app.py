@@ -24,7 +24,6 @@ def midnight_carry_forward():
 
 scheduler = BackgroundScheduler()
 scheduler.add_job(midnight_carry_forward, "cron", hour=23, minute=59)
-scheduler.start()
 
 # ── Pages ─────────────────────────────────────────────────────
 
@@ -100,4 +99,5 @@ def api_carry_forward():
 
 
 if __name__ == "__main__":
+    scheduler.start()
     app.run(debug=True, use_reloader=False)

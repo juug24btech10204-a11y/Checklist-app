@@ -6,14 +6,16 @@ from calendar_sync import (
     delete_task_from_calendar,
 )
 import datetime
+import os
 
 
 def get_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Ujwal@01",
-        database="checklist_db"
+        host=os.getenv("MYSQL_HOST", "localhost"),
+        port=int(os.getenv("MYSQL_PORT", "3306")),
+        user=os.getenv("MYSQL_USER", "root"),
+        password=os.getenv("MYSQL_PASSWORD", ""),
+        database=os.getenv("MYSQL_DATABASE", "checklist_db"),
     )
 
 

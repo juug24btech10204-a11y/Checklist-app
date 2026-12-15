@@ -4,3 +4,5 @@ credentials.json
 __pycache__/
 .env
 envs/
+*.db
+data/
